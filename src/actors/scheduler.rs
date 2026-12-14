@@ -1274,7 +1274,6 @@ mod tests {
         }
 
         scheduler.send(FlowReady { flow_id: flow }).await.unwrap();
-        for _ in 0..packets.len() {}
 
         let mut received = vec![0; packets.iter().map(|packet| packet.len()).sum()];
         timeout(
